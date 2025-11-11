@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import "./Home.css";
-import heroImg from "../assets/Joeimg.PNG";
+import heroImg from "../assets/Joeimg.png";
 
 const Home = () => {
   const scrollTimeoutRef = useRef(null);
