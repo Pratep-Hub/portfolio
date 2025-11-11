@@ -1,0 +1,52 @@
+:root {
+  --accent: #ff4d00;
+}
+
+/* Base hidden state */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 35px;
+  right: 35px;
+  width: 45px;
+  height: 45px;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  box-shadow: 0 6px 18px rgba(255, 77, 0, 0.3);
+  transition: all 0.4s ease;
+  z-index: 999;
+}
+
+/* Visible when scrolling down */
+.scroll-top-btn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Hover & focus */
+.scroll-top-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(255, 77, 0, 0.5);
+}
+.scroll-top-btn:focus {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* Small screen adjust */
+@media (max-width: 600px) {
+  .scroll-top-btn {
+    bottom: 25px;
+    right: 25px;
+    width: 42px;
+    height: 42px;
+    font-size: 1rem;
+  }
+}

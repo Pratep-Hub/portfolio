@@ -1,0 +1,165 @@
+/* Navbar container */
+.navbar {
+  background-color: black;
+  padding: 16px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50px;
+  margin: 10px 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1000;
+  transition: padding 0.3s ease;
+}
+
+/* Navbar inner container */
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Links */
+.nav-links,
+.nav-links-mobile {
+  list-style: none;
+  gap: 25px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links {
+  display: flex;
+}
+
+.nav-links a,
+.nav-links-mobile a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 25px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links-mobile a:hover {
+  color: #ffa500;
+}
+
+/* Center Brand */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: white;
+}
+
+/* First letter inside orange circle */
+.brand-first-letter {
+  background-color: #ffa500;
+  color: white;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.brand-rest {
+  color: white;
+}
+
+/* --- Mobile Menu Icon --- */
+.mobile-menu-icon {
+  display: none;
+  background: transparent;
+  border: none;
+  padding: 8px;
+  font-size: 1.8rem;
+  color: white;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.mobile-menu-icon:focus {
+  outline: 2px solid #ffa500;
+  outline-offset: 2px;
+}
+
+/* --- Mobile Responsive --- */
+@media screen and (max-width: 768px) {
+  .navbar {
+    padding: 8px 20px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-icon {
+    display: block;
+  }
+
+  /* ✅ Smooth dropdown wrapper */
+  .mobile-dropdown {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s ease-in-out;
+  }
+
+  .mobile-dropdown.open {
+    max-height: 400px; /* expand height */
+  }
+
+  /* ✅ Dropdown content below navbar */
+  .nav-links-mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: black;
+    border-radius: 25px;
+    margin: 12px 20px 0 20px;
+    padding: 15px 0;
+    gap: 15px;
+    width: calc(100% - 40px);
+    transition: all 0.3s ease;
+  }
+
+  .nav-links-mobile li {
+    list-style: none;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-10px);
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  .nav-links-mobile a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 25px;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links-mobile a:hover {
+    color: #ffa500;
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
